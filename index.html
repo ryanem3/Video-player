@@ -25,35 +25,35 @@
 
   <h1>Custom Video Player</h1>
 
- <!-- Video Screen with Center Play Button -->
-<div class="video-container">
+  <!-- HTML5 Video Player -->
+  <div class="video-container">
 
-  <video
-    id="video"
-    class="screen"
-    src="video/gone.mp4">
-  </video>
+    <video
+      id="video"
+      class="screen"
+      src="video/MTVideo.mp4"
+      preload="metadata"
+      playsinline
+    ></video>
 
-  <button id="center-play" class="center-play" aria-label="Play video">
-    <i class="fa fa-play"></i>
-  </button>
+    <!-- Center Play Button -->
+    <button id="center-play" class="center-play" aria-label="Play video">
+      <i class="fa fa-play"></i>
+    </button>
 
-</div>
+  </div>
 
-  <!-- Video Controls -->
+  <!-- Custom Video Controls -->
   <div class="controls">
 
-    <!-- Play Button -->
-    <button class="btn" id="play">
+    <button class="btn" id="play" aria-label="Play or pause">
       <i class="fa fa-play fa-2x"></i>
     </button>
 
-    <!-- Stop Button -->
-    <button class="btn" id="stop">
+    <button class="btn" id="stop" aria-label="Stop">
       <i class="fa fa-stop fa-2x"></i>
     </button>
 
-    <!-- Progress Bar -->
     <input
       type="range"
       id="progress"
@@ -62,12 +62,10 @@
       max="100"
       step="0.1"
       value="0"
+      aria-label="Video progress"
     >
 
-    <!-- Timestamp -->
-    <span class="timestamp" id="timestamp">
-      00:00
-    </span>
+    <span class="timestamp" id="timestamp">00:00</span>
 
   </div>
 

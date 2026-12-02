@@ -27,17 +27,53 @@ h1 {
   margin-bottom: 20px;
 }
 
-/* Video Screen */
-.screen {
-  cursor: pointer;
+/* Video Container */
+.video-container {
+  position: relative;
   width: 50%;
   max-width: 800px;
   aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+}
+
+/* Video Screen */
+.screen {
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   display: block;
-  background-color: #000;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
+  background: #000;
+}
+
+/* Center Play Button */
+.center-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 65px;
+  height: 65px;
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(40, 40, 40, 0.8);
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 10;
+}
+
+.center-play:hover {
+  background: rgba(60, 60, 60, 0.95);
 }
 
 /* Controls Container */
@@ -46,8 +82,10 @@ h1 {
   color: #fff;
   width: 50%;
   max-width: 800px;
+
   border-bottom-left-radius: 10px;
   border-bottom-right-radius: 10px;
+
   display: flex;
   justify-content: center;
   align-items: center;
@@ -101,14 +139,14 @@ h1 {
 }
 
 /* Keyboard Focus */
-.btn:focus-visible {
+.btn:focus-visible,
+.center-play:focus-visible {
   outline: 2px solid #fff;
-  border-radius: 5px;
 }
 
 /* Mobile Screens */
 @media (max-width: 800px) {
-  .screen,
+  .video-container,
   .controls {
     width: 90%;
   }
@@ -120,48 +158,5 @@ h1 {
   .controls {
     padding: 10px;
     gap: 8px;
-  }
-}
-/* Video Container */
-.video-container {
-  position: relative;
-  width: 50%;
-  max-width: 800px;
-}
-
-/* Video inside container */
-.video-container .screen {
-  width: 100%;
-}
-
-/* Center Play Button */
-.center-play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-
-  width: 65px;
-  height: 65px;
-  border: none;
-  border-radius: 50%;
-
-  background: rgba(40, 40, 40, 0.8);
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.center-play:hover {
-  background: rgba(60, 60, 60, 0.95);
-}
-
-@media (max-width: 800px) {
-  .video-container {
-    width: 90%;
   }
 }
